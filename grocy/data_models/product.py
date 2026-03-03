@@ -43,6 +43,7 @@ class Product(BaseModel):
     amount_missing: float | None = None
     is_partly_in_stock: bool | None = None
     default_quantity_unit_purchase: QuantityUnit | None = None
+    calories: float | None = None
 
     @classmethod
     def from_stock_response(cls, resp) -> Product:
@@ -51,10 +52,12 @@ class Product(BaseModel):
         name = None
         product_group_id = None
         shopping_location_id = None
+        calories = None
         if resp.product:
             name = resp.product.name
             product_group_id = resp.product.product_group_id
             shopping_location_id = resp.product.shopping_location_id
+            calories = resp.product.calories
         return cls(
             id=resp.product_id,
             name=name,
@@ -68,6 +71,7 @@ class Product(BaseModel):
             best_before_date=resp.best_before_date,
             product_barcodes=barcodes_list,
             barcodes=[],
+            calories=calories,
         )
 
     @classmethod
@@ -92,12 +96,14 @@ class Product(BaseModel):
         name = None
         product_group_id = None
         shopping_location_id = None
+        calories = None
         product_id = 0
         if resp.product:
             product_id = resp.product.id
             name = resp.product.name
             product_group_id = resp.product.product_group_id
             shopping_location_id = resp.product.shopping_location_id
+            calories = resp.product.calories
         qu = None
         if resp.default_quantity_unit_purchase:
             qu = QuantityUnit(
@@ -116,6 +122,7 @@ class Product(BaseModel):
             product_barcodes=product_barcodes,
             barcodes=barcodes,
             default_quantity_unit_purchase=qu,
+            calories=calories,
         )
 
     @classmethod
@@ -126,6 +133,7 @@ class Product(BaseModel):
             name=data.name,
             product_group_id=data.product_group_id,
             shopping_location_id=data.shopping_location_id,
+            calories=data.calories,
         )
 
     @classmethod

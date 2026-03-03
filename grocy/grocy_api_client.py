@@ -107,6 +107,7 @@ class ProductData(BaseModel):
     row_created_timestamp: datetime
     min_stock_amount: float | None = None
     default_best_before_days: int
+    calories: float | None = None
 
     location_id_validator = _field_not_empty_validator("location_id")
     product_group_id_validator = _field_not_empty_validator("product_group_id")
